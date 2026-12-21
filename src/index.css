@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =====================================================================
+   DESIGN TOKENS. Every colour on the site comes from these variables.
+   Contrast for every text pairing is checked by: node scripts/check-contrast.js
+   ===================================================================== */
+
+/* Light mode */
+:root {
+  --paper: #F7F8FA;        /* background */
+  --surface: #FFFFFF;      /* raised surfaces (video frame, spec sheet) */
+  --ink: #0B1220;          /* text */
+  --muted: #566074;        /* secondary text */
+  --line: #D5DBE5;         /* 1px borders */
+  --accent: #3F5A00;       /* deep lime: AA-safe on light backgrounds */
+  --accent-soft: #EEF4DA;  /* Live badge fill */
+  --on-accent: #FFFFFF;    /* text on accent buttons */
+  --amber: #8A5200;        /* TODO chips + Building */
+  --amber-soft: #FBEFD9;
+  --court: #3F5A00;        /* hero court-lines motif */
+  color-scheme: light;
+}
+
+/* Dark mode (navy + electric lime) */
+.dark {
+  --paper: #0B1220;
+  --surface: #0F182A;
+  --ink: #E8ECF4;
+  --muted: #8B95A7;
+  --line: #1E2A3F;
+  --accent: #D4F23A;
+  --accent-soft: #1F2A14;
+  --on-accent: #0B1220;
+  --amber: #F2B54A;
+  --amber-soft: #2A2314;
+  --court: #D4F23A;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --font-display: "Sora Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3 { letter-spacing: -0.02em; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  section[id] { scroll-margin-top: 5rem; }
+}
+
+@layer components {
+  /* Outlined card: 1px border, accent underline slides in on hover / keyboard focus */
+  .card {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: transparent;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .card::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .card:hover, .card:focus-within { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+  .card:hover::after, .card:focus-within::after { transform: scaleX(1); }
+
+  /* Buttons */
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border-radius: 9999px; padding: 0.75rem 1.25rem;
+    font-size: 0.875rem; font-weight: 600;
+    background: var(--accent); color: var(--on-accent);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px -8px var(--accent); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border-radius: 9999px; padding: 0.75rem 1.25rem;
+    font-size: 0.875rem; font-weight: 600;
+    border: 1px solid var(--line); color: var(--ink);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Hero tennis-court motif: decorative, low opacity, fades out to the left/bottom */
+  .court-motif {
+    color: var(--court);
+    opacity: 0.09;
+    -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 95%), linear-gradient(to top, transparent, #000 40%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to left, #000 35%, transparent 95%), linear-gradient(to top, transparent, #000 40%);
+    mask-composite: intersect;
+  }
+  .dark .court-motif { opacity: 0.1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::after, .btn-primary, .btn-ghost { transition: none; }
+  .btn-primary:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Subtle reveal-on-scroll; disabled for reduced motion */
+.reveal { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel-in:not([hidden]) { animation: panel-in .28s ease both; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}
