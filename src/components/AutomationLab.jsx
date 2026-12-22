@@ -32,6 +32,15 @@ function LabCard({ item, index }) {
           <dd className="mt-1">In progress, not yet shipped.</dd>
         </div>
       </dl>
+      <div className="mt-auto pt-6">
+        <button
+          type="button"
+          disabled
+          className="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-dashed border-line px-4 py-2 text-sm font-semibold text-muted"
+        >
+          Coming soon
+        </button>
+      </div>
     </article>
   )
 }

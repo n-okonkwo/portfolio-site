@@ -18,7 +18,7 @@ export const site = {
   // Your deployed URL, e.g. 'https://nmesoma.dev'. Used for SEO/Open Graph tags.
   // If left as TODO, Vercel's production URL is used automatically at build time.
   url: TODO('deployed site URL'),
-  lastUpdated: '2026-12-22', // YYYY-MM-DD, shown in the footer
+  lastUpdated: '2026-12-23', // YYYY-MM-DD, shown in the footer
 }
 
 export const nav = [
@@ -45,28 +45,45 @@ export const hero = {
   secondaryCta: { label: 'Contact', href: '#contact' },
 }
 
-// status must be one of: 'Live' | 'Building' | 'Prototype' | TODO(...)
+// ---------------------------------------------------------------------
+//  PROJECTS
+//  status:      'Live' | 'Built (demo only)' | 'Building'
+//  summary:     plain-language description, always visible on the card
+//  note:        optional small line under the summary
+//  liveUrl:     URL, or null if not deployed (shows a "Not deployed" badge
+//               and no live-site button)
+//  liveLabel:   optional button text (default "View live site")
+//  repoUrl:     URL | TODO(...) | null (null = private, shows "Code is private")
+//               | leave the field out to show nothing
+//  videoUrl:    YouTube/Vimeo embed URL or .mp4 file in /public | TODO(...)
+//  screenshots: [{ src: '/screenshots/x.png', alt: 'what it shows' }] | TODO(...)
+//               (put image files in public/screenshots/)
+// ---------------------------------------------------------------------
 export const projects = [
   {
     id: 'skillbridge',
     name: 'SkillBridge',
-    tagline: 'A platform for Nigerian university students.',
-    status: TODO('status: Live or Building?'),
-    problem: TODO('one-line problem SkillBridge solves'),
+    status: 'Built (demo only)',
+    summary:
+      'A website that helps Nigerian university students find paid work through their school. Students and employers can message each other instantly, with rules about who can contact whom to keep it safe.',
     built: [
       'Real-time messaging over WebSockets.',
       'Formal permission rules for messaging.',
     ],
     stack: ['WebSockets', TODO('rest of the stack')],
     outcome: TODO('real outcome, if any'),
-    links: [{ label: 'Repo or live link', href: TODO('SkillBridge link') }],
+    liveUrl: null,
+    repoUrl: TODO('GitHub link, if public'),
+    videoUrl: TODO('demo recording'),
+    screenshots: TODO('SkillBridge screenshots'),
   },
   {
     id: 'gngr',
     name: 'GNGR store',
-    tagline: 'E-commerce store with payments and affiliates.',
-    status: TODO('status: Live?'),
-    problem: TODO('problem the GNGR store solves'),
+    status: 'Live',
+    summary:
+      'An online store for a sportswear brand I started. Customers browse and pay online, the owner manages products and orders from a dashboard, and people who promote the brand are tracked.',
+    note: 'The brand has since been renamed TouchHeaven.',
     built: [
       'Online store with Paystack payments.',
       'Admin dashboard.',
@@ -75,14 +92,14 @@ export const projects = [
     ],
     stack: ['Django', 'React', 'PostgreSQL', 'Cloudinary', 'Paystack'],
     outcome: TODO('real numbers (orders, users, revenue) if you can share them'),
-    links: [{ label: 'Live store', href: TODO('GNGR live link') }],
+    liveUrl: 'https://gngrfit.store',
+    repoUrl: TODO('GNGR repo link, if public'),
   },
   {
     id: 'kamtek-finance',
     name: 'Kamtek finance & inventory system',
-    tagline: 'Internal system for finance and inventory.',
-    status: TODO('status: Live?'),
-    problem: TODO('problem it solved for Kamtek'),
+    status: 'Built (demo only)',
+    summary: "A tool that helps my father's engineering company track its money and stock in one place.",
     built: [
       'Six modules behind JWT authentication.',
       TODO('names of the six modules'),
@@ -90,32 +107,36 @@ export const projects = [
     ],
     stack: ['Django REST Framework', 'React', 'Vite', 'Tailwind CSS', 'PostgreSQL', 'JWT auth'],
     outcome: TODO('real outcome, if any'),
-    links: [{ label: 'Link or case notes', href: TODO('Kamtek system link (or remove if private)') }],
+    liveUrl: null,
+    repoUrl: null, // private
+    videoUrl: TODO('screen recording with fake data'),
+    screenshots: TODO('Kamtek system screenshots (fake data)'),
   },
   {
     id: 'kamtek-site',
-    name: 'Kamtek company website',
-    tagline: 'Company website on a custom domain.',
+    name: 'Kamtek website',
     status: 'Live',
-    problem: TODO('why Kamtek needed the site'),
+    summary:
+      "The public website for my father's engineering company, so clients can see what it offers and get in touch.",
     built: ['Company website built in Django.', 'Deployed on Render with a custom domain.'],
     stack: ['Django', 'Render'],
     outcome: TODO('real outcome, if any'),
-    links: [{ label: 'Visit site', href: TODO('Kamtek website live link') }],
+    liveUrl: 'https://kamtekserve.com.ng',
   },
 ]
 
-// Every Automation Lab item is in progress. Status is always "Building".
+// Every Automation Lab item is in progress: status is always "Building" and
+// each card shows a disabled "Coming soon" button.
 export const lab = [
   {
     id: 'invoice-extraction',
-    name: 'Invoice & receipt extraction',
+    name: 'Invoice reader',
     goal: 'Use an LLM to extract data from invoices and receipts and feed it into the Kamtek finance and inventory system.',
     plannedStack: [TODO('LLM / API you plan to use'), 'Kamtek DRF API', 'PostgreSQL'],
   },
   {
     id: 'inquiry-triage',
-    name: 'Customer inquiry triage',
+    name: 'Inquiry assistant',
     goal: 'Triage customer inquiries for the fitness site and draft replies.',
     plannedStack: [TODO('planned stack')],
   },
@@ -131,8 +152,10 @@ export const lab = [
 export const game = {
   name: 'BASELINE',
   kind: 'Single-player 3D tennis career game',
-  status: 'Prototype',
-  statusNote: 'Playable prototype, placeholder art',
+  status: 'Playable prototype',
+  statusNote: 'Placeholder art',
+  summary:
+    "A tennis career game. You train your player's strokes, enter tournaments, and what you practise changes how your matches play out.",
   engine: ['Godot', 'GDScript'],
   features: [
     'Training drills that change stroke stats and match performance.',
@@ -148,9 +171,10 @@ export const game = {
     changed:
       'I rebuilt the shot system around court geometry, added pressure on stretched hits, and gave opponents more human reaction times.',
   },
-  // YouTube/Vimeo embed URL, e.g. https://www.youtube-nocookie.com/embed/VIDEO_ID
-  videoEmbed: TODO('gameplay video embed URL'),
-  links: [{ label: 'Windows build / itch.io', href: TODO('Windows build or itch.io link') }],
+  // YouTube/Vimeo embed URL (e.g. https://www.youtube-nocookie.com/embed/VIDEO_ID) or an .mp4 in /public
+  videoUrl: TODO('gameplay clip'),
+  liveUrl: 'https://mesooo.itch.io/baseline',
+  liveLabel: 'Play on itch.io',
 }
 
 export const workflow = {

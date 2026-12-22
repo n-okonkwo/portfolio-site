@@ -42,12 +42,13 @@ Run `npm run todos` before sharing the site: it lists every TODO left, plus a mi
 
 ### Project status
 
-`status` accepts only `'Live'`, `'Building'` or `'Prototype'`. Only use `'Live'` for things a reviewer can actually open.
+Project `status` is one of `'Live'`, `'Built (demo only)'` or `'Building'`. Only use `'Live'` for things a reviewer can actually open.
+A project with `liveUrl: null` shows a **Not deployed** badge and never shows a "View live site" button.
 
 ### Adding or removing a project
 
-Copy one object in the `projects` array and edit it. Fields: `id`, `name`, `tagline`, `status`,
-`problem`, `built` (list), `stack` (list), `outcome`, `links` (list of `{ label, href }`).
+Copy one object in the `projects` array and edit it. Fields are documented in the comment above the `projects` array:
+`id`, `name`, `status`, `summary`, `note`, `built`, `stack`, `outcome`, `liveUrl`, `liveLabel`, `repoUrl`, `videoUrl`, `screenshots`.
 Delete the object to remove a project.
 
 ### CV
@@ -57,7 +58,20 @@ Delete the object to remove a project.
 
 ### Gameplay video
 
-Set `game.videoEmbed` to an embed URL, e.g. `https://www.youtube-nocookie.com/embed/VIDEO_ID`.
+Set `game.videoUrl` (or a project's `videoUrl`) to an embed URL, e.g. `https://www.youtube-nocookie.com/embed/VIDEO_ID`,
+or to a video file you put in `public/`, e.g. `'/videos/skillbridge-demo.mp4'`.
+
+### Screenshots
+
+Put images in `public/screenshots/` and list them on the project:
+
+```js
+screenshots: [
+  { src: '/screenshots/skillbridge-chat.png', alt: 'Student and employer chatting in SkillBridge' },
+],
+```
+
+Clicking a thumbnail opens it full size.
 
 ### "Last updated"
 

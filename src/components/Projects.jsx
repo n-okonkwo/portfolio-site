@@ -11,7 +11,7 @@ export default function Projects() {
         number="01"
         label="Work"
         title="Featured projects"
-        intro="Systems I've built across e-commerce, finance and real-time messaging. Open a card for the problem, what I built, and the outcome."
+        intro="Systems I've built across e-commerce, finance and real-time messaging. Open a card for what I built, the stack, and demos."
       />
       <div className="grid grid-cols-1 gap-4 md:pl-[10rem]">
         {projects.map((p, i) => (

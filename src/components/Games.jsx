@@ -1,47 +1,24 @@
 import { game } from '../data/content.js'
 import SectionHeading from './SectionHeading.jsx'
 import StatusBadge from './StatusBadge.jsx'
-import { LinkList, StackList } from './ProjectCard.jsx'
-import { isTodo, Todo } from './Todo.jsx'
+import { Actions, StackList } from './ProjectCard.jsx'
+import Media from './Media.jsx'
 import Reveal from './Reveal.jsx'
-
-function Video() {
-  if (isTodo(game.videoEmbed)) {
-    return (
-      <div className="grid aspect-video place-items-center rounded-xl border border-dashed border-line bg-surface p-6 text-center">
-        <div className="grid justify-items-center gap-3">
-          <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-full border border-line text-muted">▶</span>
-          <Todo label={game.videoEmbed.todo} />
-        </div>
-      </div>
-    )
-  }
-  return (
-    <div className="aspect-video overflow-hidden rounded-xl border border-line bg-surface">
-      <iframe
-        src={game.videoEmbed}
-        title={`${game.name} gameplay video`}
-        loading="lazy"
-        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-        allowFullScreen
-        className="h-full w-full"
-      />
-    </div>
-  )
-}
 
 export default function Games() {
   return (
     <section id="games" aria-labelledby="games-title" className="mx-auto max-w-6xl border-t border-line px-5 py-20 sm:px-8 sm:py-28">
-      <SectionHeading id="games-title" number="03" label="Games" title={game.name} intro={game.kind + '.'} />
+      <SectionHeading id="games-title" number="03" label="Games" title={game.name} intro={game.summary} />
 
       <div className="grid grid-cols-1 gap-10 md:pl-[10rem]">
         <Reveal className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-          <Video />
+          <Media url={game.videoUrl} title={`${game.name} gameplay video`} />
           <div>
             <div className="flex flex-wrap items-center gap-3">
               <StatusBadge status={game.status} />
-              <span className="text-sm text-muted">{game.statusNote}</span>
+              <span className="text-sm text-muted">
+                {game.kind} · {game.statusNote}
+              </span>
             </div>
             <div className="mt-4">
               <StackList items={game.engine} />
@@ -55,7 +32,7 @@ export default function Games() {
               ))}
             </ul>
             <div className="mt-6">
-              <LinkList links={game.links} />
+              <Actions liveUrl={game.liveUrl} liveLabel={game.liveLabel} />
             </div>
           </div>
         </Reveal>
