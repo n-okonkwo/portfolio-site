@@ -154,13 +154,14 @@ export const game = {
 }
 
 export const workflow = {
+  title: 'Spec, build, ship, maintain',
   intro:
     'I write detailed specs (data models, endpoints, rules) and use Claude Code to implement them, then review and test the results myself.',
   steps: [
     { title: 'Spec first', body: 'Data models, endpoints and rules written down before any code.' },
     { title: 'Build in small, tested pieces', body: 'Claude Code implements from the spec; I review and test each piece myself.' },
     { title: 'Ship', body: 'Deploy to a real environment, e.g. the Kamtek site on Render with a custom domain.' },
-    { title: 'Hand over', body: TODO('what your handover includes (docs, walkthrough, admin training?)') },
+    { title: 'Run and maintain', body: 'I keep maintaining what I ship: GNGR is my own store, and Kamtek is my family\'s business.' },
   ],
 }
 

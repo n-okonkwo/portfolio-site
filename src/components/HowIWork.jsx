@@ -6,7 +6,7 @@ import Reveal from './Reveal.jsx'
 export default function HowIWork() {
   return (
     <section id="process" aria-labelledby="process-title" className="mx-auto max-w-6xl border-t border-line px-5 py-20 sm:px-8 sm:py-28">
-      <SectionHeading id="process-title" number="04" label="How I work" title="Spec, build, ship, hand over" intro={workflow.intro} />
+      <SectionHeading id="process-title" number="04" label="How I work" title={workflow.title} intro={workflow.intro} />
       <Reveal as="ol" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 md:ml-[10rem]">
         {workflow.steps.map((s, i) => (
           <li key={s.title} className="card p-5 sm:p-6">
