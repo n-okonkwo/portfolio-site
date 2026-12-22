@@ -18,7 +18,7 @@ export const site = {
   // Your deployed URL, e.g. 'https://nmesoma.dev'. Used for SEO/Open Graph tags.
   // If left as TODO, Vercel's production URL is used automatically at build time.
   url: TODO('deployed site URL'),
-  lastUpdated: '2026-12-21', // YYYY-MM-DD, shown in the footer
+  lastUpdated: '2026-12-22', // YYYY-MM-DD, shown in the footer
 }
 
 export const nav = [
@@ -175,8 +175,8 @@ export const stack = [
 
 export const about = {
   bio: TODO('2–3 sentence bio'),
-  email: TODO('email address'),
-  github: TODO('GitHub URL'),
+  email: 'nmesomao040@gmail.com',
+  github: 'https://github.com/n-okonkwo',
   linkedin: TODO('LinkedIn URL'),
   // Put your CV at public/cv.pdf, then change this line to: cv: '/cv.pdf',
   cv: TODO('add public/cv.pdf, then set cv to "/cv.pdf"'),
