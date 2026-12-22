@@ -174,7 +174,7 @@ export const stack = [
 ]
 
 export const about = {
-  bio: TODO('2–3 sentence bio'),
+  bio: "I'm a full-stack developer who likes turning messy, manual processes into software that just runs. I've built stores, finance tools and real-time messaging in Django and React, and in my spare time I build games: BASELINE, a 3D tennis career game in Godot.",
   email: 'nmesomao040@gmail.com',
   github: 'https://github.com/n-okonkwo',
   linkedin: TODO('LinkedIn URL'),
