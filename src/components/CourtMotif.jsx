@@ -9,7 +9,7 @@ export default function CourtMotif({ className = '' }) {
         style={{ transform: 'perspective(1400px) rotateX(48deg) rotateZ(-8deg)', transformOrigin: 'center' }}
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="2"
         vectorEffect="non-scaling-stroke"
       >
         <g vectorEffect="non-scaling-stroke">
